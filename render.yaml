@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: axisra-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_NAME
+        value: AXISRA
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STRICT_TG_AUTH
+        value: "true"
+      - key: CHANNEL_USERNAME
+        value: "@axisrauz"
+      - key: TON_WALLET_ADDRESS
+        sync: false
+      - key: TONAPI_KEY
+        sync: false
